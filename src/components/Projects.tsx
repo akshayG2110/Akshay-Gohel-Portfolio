@@ -124,11 +124,10 @@ const Projects: React.FC = () => {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActiveFilter(tab.value)}
-                className={`relative px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-full text-sm font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                  isActive
-                    ? 'text-white'
-                    : 'text-gray-700 dark:text-slate-300 bg-gray-100 dark:bg-slate-900 border border-gray-200/80 dark:border-slate-800 hover:bg-gray-200 dark:hover:bg-slate-800'
-                }`}
+                className={`relative px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-full text-sm font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${isActive
+                  ? 'text-white'
+                  : 'text-gray-700 dark:text-slate-300 bg-gray-100 dark:bg-slate-900 border border-gray-200/80 dark:border-slate-800 hover:bg-gray-200 dark:hover:bg-slate-800'
+                  }`}
               >
                 {isActive && (
                   <motion.span
