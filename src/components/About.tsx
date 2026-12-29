@@ -6,28 +6,28 @@ const About: React.FC = () => {
   const highlights = [
     {
       icon: GraduationCap,
-      title: 'Academic Excellence',
-      description: 'Final Year BCA Student Semester 7 Honors in Mobile Application Development'
+      title: 'Academic Background',
+      description: 'BCA Student (Semester 7), Honors in Mobile Application Development · CGPA 7.31 / 10 (through Sem 6)'
     },
     {
       icon: Code,
-      title: 'Technical Growth',
-      description: 'Continuously learning new programming languages and frameworks'
+      title: 'Full-Stack Engineering',
+      description: 'Hands-on with React.js, Node.js, MongoDB, REST APIs, and automated testing'
     },
     {
       icon: Lightbulb,
-      title: 'Innovation Mindset',
-      description: 'Passionate about creating efficient and creative solutions'
+      title: 'Deployment & QA',
+      description: 'Deploying apps on Coolify with Playwright automation, Python/JS scripts, and Postman'
     },
     {
       icon: Target,
-      title: 'Career Focus',
-      description: 'Aspiring to become a skilled Full-Stack Developer'
+      title: 'Client & Team Focus',
+      description: 'Translating client requirements into technical tasks and coordinating team delivery'
     }
   ];
 
   return (
-    <section id="about" className="py-10 bg-gray-50 dark:bg-gradient-to-br dark:from-gray-900 dark:via-gray-900 dark:to-purple-900/20 relative overflow-hidden">
+    <section id="about" className="scroll-mt-16 py-16 lg:py-20 bg-gray-50 dark:bg-slate-900 border-t border-gray-200/60 dark:border-slate-800/80 relative overflow-hidden">
       {/* Animated Background Glow Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -62,7 +62,7 @@ const About: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
             About Me
@@ -79,32 +79,30 @@ const About: React.FC = () => {
             viewport={{ once: true }}
             className="space-y-8"
           >
-            <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+            <div className="bg-white dark:bg-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200/80 dark:border-slate-700/80">
               <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
                 My Journey
               </h3>
-              <div className="space-y-4 text-gray-700 dark:text-gray-300 leading-relaxed">
+              <div className="space-y-4 text-gray-700 dark:text-slate-300 leading-relaxed">
                 <p>
-                  Hello! My name is <span className="font-semibold text-blue-600 dark:text-blue-400">Gohel Akshay</span>, 
-                  and I am currently pursuing a Bachelor of Computer Applications (BCA) at 
-                  <span className="font-semibold"> Gyanmanjari Innovative University (GMIU)</span>. 
-                  I am currently in my 3rd year, 5th semester, and have developed a strong passion for 
-                  technology and software development.
+                  Hello! I&apos;m <span className="font-semibold text-blue-600 dark:text-blue-400">Akshay Gohel</span>,{' '}
+                  a Full Stack Web Developer based in Bhavnagar, Gujarat, currently pursuing a{' '}
+                  <span className="font-semibold text-gray-900 dark:text-white">Bachelor of Computer Applications (BCA), Honors in Mobile Application Development</span> at{' '}
+                  <span className="font-semibold text-gray-900 dark:text-white">Gyanmanjari Innovative University (GMIU)</span> (graduating 2027, CGPA 7.31/10 through Semester 6).
                 </p>
                 <p>
-                  Throughout my academic journey, I have gained proficiency in various programming languages 
-                  including <span className="font-semibold text-purple-600 dark:text-purple-400">C, Advanced C, Java, and JavaScript</span>. 
-                  I have also developed skills in web development technologies such as 
-                  <span className="font-semibold text-green-600 dark:text-green-400"> HTML, CSS, and Next.js</span>, 
-                  which have allowed me to create dynamic and responsive web applications.
+                  I&apos;m currently gaining live industry experience as a Web Developer (Semester 7 Industry Internship) at{' '}
+                  <span className="font-semibold text-blue-600 dark:text-blue-400">The Insomniacs</span>,{' '}
+                  building and maintaining a <span className="font-semibold text-gray-900 dark:text-white">real estate CRM</span> powered by{' '}
+                  <span className="font-semibold text-gray-900 dark:text-white">React.js, Node.js, and MongoDB</span>.{' '}
+                  My day-to-day work covers REST API integration, bug fixing, and performance optimization.
                 </p>
                 <p>
-                  My technical toolkit also includes experience with database management through 
-                  <span className="font-semibold text-orange-600 dark:text-orange-400"> RDBMS</span>, API testing with 
-                  <span className="font-semibold text-red-600 dark:text-red-400"> Postman</span>, and version control using 
-                  <span className="font-semibold text-gray-600 dark:text-gray-400"> Git and GitHub</span>. 
-                  Recently, I have started learning <span className="font-semibold text-yellow-600 dark:text-yellow-400">Python</span> through 
-                  online platforms, further expanding my programming expertise.
+                  Beyond development, I write <span className="font-semibold text-gray-900 dark:text-white">Python and JavaScript test scripts</span>,{' '}
+                  build <span className="font-semibold text-gray-900 dark:text-white">Playwright automation tests</span>,{' '}
+                  perform API and regression testing with <span className="font-semibold text-gray-900 dark:text-white">Postman</span>,{' '}
+                  and manage production deployments on <span className="font-semibold text-gray-900 dark:text-white">Coolify</span>.{' '}
+                  I also enjoy turning client requirements into clear technical tasks and coordinating closely with the team.
                 </p>
               </div>
             </div>
@@ -126,15 +124,15 @@ const About: React.FC = () => {
                 transition={{ duration: 0.6, delay: 0.1 * index }}
                 viewport={{ once: true }}
                 whileHover={{ scale: 1.05, y: -5 }}
-                className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300"
+                className="bg-white dark:bg-slate-800/80 rounded-2xl p-6 shadow-sm hover:shadow-md border border-gray-200/80 dark:border-slate-700/80 transition-all duration-300"
               >
                 <div className="flex items-center space-x-4 mb-4">
                   <div className="p-3 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg">
                     <highlight.icon className="w-6 h-6 text-white" />
                   </div>
-                  <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                     {highlight.title}
-                  </h4>
+                  </h3>
                 </div>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                   {highlight.description}
@@ -144,20 +142,32 @@ const About: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* Personal Quote */}
+        {/* How I Work Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="mt-16 text-center"
+          className="mt-12 bg-gradient-to-r from-blue-700 to-purple-700 rounded-2xl p-6 sm:p-8 text-white shadow-md"
         >
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white">
-            <blockquote className="text-xl md:text-2xl font-medium italic mb-4">
-              "Every line of code is a step toward turning ideas into reality. 
-              I'm passionate about learning, growing, and building solutions that make a difference."
-            </blockquote>
-            <cite className="text-blue-100 font-semibold">- Akshay Gohel</cite>
+          <p className="font-mono text-xs uppercase tracking-widest text-blue-100 text-center mb-5">
+            How I Work
+          </p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+            {[
+              { label: 'Mobile-First UI', detail: 'Responsive on every screen' },
+              { label: 'Clean Code', detail: 'Maintainable React & Node' },
+              { label: 'Automated QA', detail: 'Playwright & Postman tested' },
+              { label: 'Reliable Delivery', detail: 'Coolify deploys & clear updates' },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="bg-white/10 border border-white/20 rounded-xl p-4 backdrop-blur-sm"
+              >
+                <p className="font-semibold text-white">{item.label}</p>
+                <p className="text-xs sm:text-sm text-blue-100 mt-1">{item.detail}</p>
+              </div>
+            ))}
           </div>
         </motion.div>
       </div>

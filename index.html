@@ -2,10 +2,202 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Akshay Gohel - Full-Stack Developer & BCA Student</title>
-    <meta name="description" content="Portfolio of Akshay Gohel, aspiring Full-Stack Developer and Computer Applications student at GMIU. Specializing in web development with modern technologies." />
+
+    <!-- Primary SEO -->
+    <title>Akshay Gohel | Full Stack Web Developer in Bhavnagar, India</title>
+    <meta
+      name="description"
+      content="Akshay Gohel is a Full Stack Web Developer in Bhavnagar, India building React.js, Node.js, and MongoDB web apps with Playwright QA and Coolify."
+    />
+    <meta name="author" content="Akshay Gohel" />
+    <meta name="theme-color" content="#2563EB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://akshay-gohel-portfolio.vercel.app/" />
+
+    <!-- Prevent dark-mode flash before React hydrates -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph (LinkedIn, WhatsApp, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Akshay Gohel" />
+    <meta property="og:title" content="Akshay Gohel | Full Stack Web Developer in Bhavnagar, India" />
+    <meta
+      property="og:description"
+      content="Production full-stack web apps built with React.js, Node.js, MongoDB, Playwright automation, and Coolify deployments. Open to freelance projects and developer roles."
+    />
+    <meta property="og:url" content="https://akshay-gohel-portfolio.vercel.app/" />
+    <meta property="og:image" content="https://akshay-gohel-portfolio.vercel.app/og-image.png" />
+    <meta property="og:image:alt" content="Akshay Gohel — Full Stack Web Developer Portfolio" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Akshay Gohel | Full Stack Web Developer in Bhavnagar, India" />
+    <meta
+      name="twitter:description"
+      content="Full Stack Web Developer in Bhavnagar, Gujarat specializing in React.js, Node.js, MongoDB, Playwright QA, and Coolify deployment."
+    />
+    <meta name="twitter:image" content="https://akshay-gohel-portfolio.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Akshay Gohel — Full Stack Web Developer Portfolio" />
+
+    <!-- Webfonts (IBM Plex Sans + JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://akshay-gohel-portfolio.vercel.app/#person",
+            "name": "Akshay Gohel",
+            "alternateName": "Gohel Akshay",
+            "url": "https://akshay-gohel-portfolio.vercel.app/",
+            "image": "https://akshay-gohel-portfolio.vercel.app/og-image.png",
+            "jobTitle": "Full Stack Web Developer",
+            "description": "Full Stack Web Developer in Bhavnagar, Gujarat working with React.js, Node.js, MongoDB, Playwright automated testing, and Coolify deployments.",
+            "email": "mailto:akshaygohel909@gmail.com",
+            "telephone": "+919426703597",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bhavnagar",
+              "addressRegion": "Gujarat",
+              "addressCountry": "IN"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Gyanmanjari Innovative University (GMIU)"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "The Insomniacs"
+            },
+            "knowsAbout": [
+              "Full Stack Web Development",
+              "React.js",
+              "TypeScript",
+              "JavaScript",
+              "Node.js",
+              "MongoDB",
+              "REST APIs",
+              "Tailwind CSS",
+              "Playwright",
+              "Python",
+              "Postman",
+              "Coolify",
+              "Responsive Web Design"
+            ],
+            "sameAs": [
+              "https://github.com/akshayG2110",
+              "https://www.linkedin.com/in/akshay-gohel-234744285"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://akshay-gohel-portfolio.vercel.app/#website",
+            "url": "https://akshay-gohel-portfolio.vercel.app/",
+            "name": "Akshay Gohel — Full Stack Web Developer",
+            "publisher": { "@id": "https://akshay-gohel-portfolio.vercel.app/#person" },
+            "inLanguage": "en-IN"
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://akshay-gohel-portfolio.vercel.app/#service",
+            "name": "Akshay Gohel Web Development Services",
+            "url": "https://akshay-gohel-portfolio.vercel.app/",
+            "provider": { "@id": "https://akshay-gohel-portfolio.vercel.app/#person" },
+            "areaServed": [
+              { "@type": "City", "name": "Bhavnagar" },
+              { "@type": "State", "name": "Gujarat" },
+              { "@type": "Country", "name": "India" }
+            ],
+            "serviceType": [
+              "Responsive Business Website Development",
+              "React & TypeScript Frontend Development",
+              "Full-Stack Node.js & MongoDB Web Application Development",
+              "Automated QA Testing & Coolify Deployment"
+            ],
+            "email": "akshaygohel909@gmail.com",
+            "telephone": "+919426703597"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://akshay-gohel-portfolio.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Who is Akshay Gohel?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Akshay Gohel is a Full Stack Web Developer and BCA (Honors) student in Mobile Application Development at Gyanmanjari Innovative University (GMIU), based in Bhavnagar, Gujarat, India (graduating 2027). He works on production web applications using React.js, Node.js, MongoDB, Playwright, and Coolify."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What web development services does Akshay Gohel offer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Akshay builds responsive business websites, React and TypeScript frontends, full-stack Node.js and MongoDB web applications (such as CRMs and dashboards), automated QA test suites using Playwright, Python, and JavaScript, and multi-client production deployments on Coolify."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Akshay Gohel available for freelance projects or full-time roles?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Akshay is open to freelance web development projects for businesses and startups as well as full-time junior developer opportunities (remote or Gujarat-based). Inquiries typically receive a reply within 24 hours."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long does it take to build a responsive business website?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A standard 3–5 page mobile-first business website typically takes 1–2 weeks from content sign-off to launch, including responsive testing across phone and desktop, SEO metadata, social previews, and contact/WhatsApp setup."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can Akshay Gohel help fix bugs, add features, or deploy an existing web app?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. He regularly works on live codebases—integrating REST APIs, fixing frontend and backend bugs, writing Postman/Playwright regression tests, and setting up production deployments with custom domains on Coolify."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I contact Akshay Gohel for a quote or opportunity?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Email akshaygohel909@gmail.com, message on WhatsApp or call +91 9426703597, or submit the contact form on the website. Replies arrive within 24 hours."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

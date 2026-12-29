@@ -43,6 +43,13 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     component: 'About'
   },
   {
+    id: 'services',
+    label: 'Services',
+    href: '#services',
+    enabled: true,
+    component: 'Services'
+  },
+  {
     id: 'skills',
     label: 'Skills',
     href: '#skills',
@@ -62,6 +69,13 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     href: '#experience',
     enabled: true,
     component: 'Experience'
+  },
+  {
+    id: 'education',
+    label: 'Education',
+    href: '#education',
+    enabled: true,
+    component: 'Education'
   },
   {
     id: 'contact',

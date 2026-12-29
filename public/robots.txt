@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI Search & Answer Engine crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://akshay-gohel-portfolio.vercel.app/sitemap.xml

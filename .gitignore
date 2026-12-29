@@ -22,4 +22,26 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Vercel & deployment cache
+.vercel
+
+# AI agent & scaffolding files (local only)
+.agents/
+.bolt/
+skills-lock.json
+
+# Internal planning / audit docs (local only)
+Doc/
+
+# TypeScript & test artifacts
+*.tsbuildinfo
+coverage
+
+# Windows / OS clutter
+Thumbs.db
+desktop.ini

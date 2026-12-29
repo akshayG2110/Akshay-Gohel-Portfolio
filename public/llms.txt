@@ -1,0 +1,20 @@
+# Akshay Gohel — Full Stack Web Developer
+
+> Full Stack Web Developer based in Bhavnagar, Gujarat, India, currently pursuing a BCA (Honors) in Mobile Application Development at Gyanmanjari Innovative University (GMIU), graduating 2027. Gaining live industry experience at The Insomniacs developing and maintaining a real estate CRM with React.js, Node.js, MongoDB, Playwright automated testing, and Coolify deployments.
+
+## Services
+- Responsive business websites & landing pages (mobile-first Tailwind CSS, SEO, WhatsApp/contact setup)
+- React & TypeScript frontends with accessible UI and REST API integration
+- Full-stack Node.js & MongoDB web applications (CRMs, dashboards, admin portals)
+- Automated QA testing (Playwright, Python, JavaScript, Postman) & Coolify multi-client deployment
+
+## Key Links
+- [Portfolio](https://akshay-gohel-portfolio.vercel.app/)
+- [Resume (PDF)](https://akshay-gohel-portfolio.vercel.app/Akshay_Gohel_Resume.pdf)
+- [GitHub](https://github.com/akshayG2110)
+- [LinkedIn](https://www.linkedin.com/in/akshay-gohel-234744285)
+
+## Contact
+- Email: akshaygohel909@gmail.com
+- Phone / WhatsApp: +91 9426703597
+- Location: Bhavnagar, Gujarat, India

@@ -134,7 +134,7 @@
  *           </p>
  *         </motion.div>
  *         
- *         {/* Blog content here */}
+ *         // Blog content here
  *       </div>
  *     </section>
  *   );
@@ -209,7 +209,7 @@
  *         <Projects />
  *         <Experience />
  *         <Contact />
- *         <Blog />  {/* New section */}
+ *         <Blog />  // New section
  *       </motion.main>
  *       <Footer />
  *     </div>

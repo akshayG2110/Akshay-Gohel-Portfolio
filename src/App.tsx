@@ -1,13 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
+import Services from './components/Services';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
+import Education from './components/Education';
+import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import BackToTop from './components/BackToTop';
 
 function App() {
   const [darkMode, setDarkMode] = useState(false);
@@ -31,26 +35,35 @@ function App() {
   };
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${
-      darkMode ? 'dark bg-gray-900' : 'bg-white'
-    }`}>
-      <Navigation darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-      
-      <motion.main
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-      >
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
-      </motion.main>
-      
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className={`min-h-screen transition-colors duration-300 ${
+        darkMode ? 'dark bg-slate-950' : 'bg-white'
+      }`}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-600 focus:text-white focus:font-semibold focus:shadow-lg focus:outline-none"
+        >
+          Skip to main content
+        </a>
+
+        <Navigation darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+        
+        <main id="main-content">
+          <Hero />
+          <About />
+          <Services />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Education />
+          <FAQ />
+          <Contact />
+        </main>
+        
+        <Footer />
+        <BackToTop />
+      </div>
+    </MotionConfig>
   );
 }
 

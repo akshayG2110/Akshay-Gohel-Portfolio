@@ -1,52 +1,144 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Building2, Calendar, MapPin, CheckCircle } from 'lucide-react';
+import { Building2, Calendar, Briefcase, CheckCircle } from 'lucide-react';
+
+interface ExperienceItem {
+  company: string;
+  role: string;
+  subtitle?: string;
+  duration: string;
+  badge: string;
+  color: string;
+  highlights: string[];
+  tags: string[];
+}
 
 const Experience: React.FC = () => {
-  const internshipDetails = {
-    company: 'Midnight Digital Pvt. Ltd.',
-    role: 'Web Development Intern',
-    duration: 'May 2024 - June 2024',
-    location: 'Remote',
-    description: 'Gained hands-on experience in modern web development practices, contributing to real-world projects and enhancing technical skills in a professional environment.'
-  };
-
-  const achievements = [
+  const professionalExperience: ExperienceItem[] = [
     {
-      title: 'Responsive Website Design',
-      description: 'Designed and developed multiple responsive websites ensuring optimal user experience across all devices and screen sizes.',
-      icon: '🎨'
-    },
-    {
-      title: 'Performance Optimization',
-      description: 'Successfully boosted website performance by implementing best practices, optimizing code, and enhancing loading speeds.',
-      icon: '⚡'
-    },
-    {
-      title: 'UI Template Development',
-      description: 'Created reusable UI-based templates that improved development efficiency and maintained consistent design standards.',
-      icon: '🛠️'
-    },
-    {
-      title: 'Team Collaboration',
-      description: 'Worked effectively with senior developers and designers, contributing to project planning and code reviews.',
-      icon: '🤝'
+      company: 'The Insomniacs',
+      role: 'Web Developer',
+      subtitle: 'Semester 7 Industry Internship',
+      duration: 'July 2026 – Present',
+      badge: 'Current',
+      color: 'from-blue-600 to-purple-600',
+      highlights: [
+        'Develop and maintain frontend and backend features using React.js, Node.js, and MongoDB for a real estate CRM.',
+        'Integrate REST APIs, fix bugs, troubleshoot technical issues, and improve overall application performance.',
+        'Write Python and JavaScript test scripts and develop Playwright automation tests for key user workflows.',
+        'Perform API testing using Postman, functional testing, and regression testing before production releases.',
+        'Deploy and maintain applications using Coolify, managing dedicated domains and separate client URLs on shared servers.',
+        'Gather client requirements, convert them into technical tasks, coordinate team activities, and track development progress.'
+      ],
+      tags: ['React.js', 'Node.js', 'MongoDB', 'REST APIs', 'Playwright', 'Python', 'Postman', 'Coolify']
     }
   ];
 
-  const skills_gained = [
-    'Modern Web Development Practices',
-    'Responsive Design Implementation',
-    'Performance Optimization Techniques',
-    'UI/UX Best Practices',
-    'Version Control with Git',
-    'Professional Communication',
-    'Project Management',
-    'Code Review Processes'
+  const internshipExperience: ExperienceItem[] = [
+    {
+      company: 'Midnight Digital Pvt. Ltd.',
+      role: 'Front-End Web Developer Intern',
+      duration: 'May – June 2025',
+      badge: 'Internship',
+      color: 'from-emerald-500 to-teal-600',
+      highlights: [
+        'Built responsive pages with React, Bootstrap, and Tailwind CSS.',
+        'Used Git and GitHub for version control and tested APIs in Postman.',
+        'Began learning Python.'
+      ],
+      tags: ['React', 'Bootstrap', 'Tailwind CSS', 'Git', 'GitHub', 'Postman', 'Python']
+    },
+    {
+      company: 'Midnight Digital Pvt. Ltd.',
+      role: 'Front-End Web Developer Intern',
+      duration: 'June 2024',
+      badge: 'Internship',
+      color: 'from-purple-500 to-pink-600',
+      highlights: [
+        'Designed and built responsive websites for mobile and desktop, including layouts and user interface.'
+      ],
+      tags: ['HTML', 'CSS', 'Responsive Design', 'UI Layout']
+    }
   ];
 
+  const skillsGained = [
+    'React.js, Node.js & MongoDB',
+    'REST API Integration',
+    'Playwright Test Automation',
+    'Postman & Regression Testing',
+    'Coolify Multi-Client Deployment',
+    'Client Requirement Gathering',
+    'Team Coordination',
+    'Git & GitHub Version Control'
+  ];
+
+  const renderCard = (item: ExperienceItem, index: number) => (
+    <motion.div
+      key={`${item.company}-${item.duration}`}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, delay: index * 0.15 }}
+      viewport={{ once: true }}
+      className="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-7 shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-200/80 dark:border-slate-800"
+    >
+      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+          <div className={`p-3.5 bg-gradient-to-r ${item.color} rounded-xl flex-shrink-0 w-fit`}>
+            <Building2 className="w-7 h-7 text-white" aria-hidden="true" />
+          </div>
+          <div className="min-w-0">
+            <h4 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
+              {item.company}
+            </h4>
+            <p className="text-lg md:text-xl text-blue-600 dark:text-blue-400 font-semibold mt-1">
+              {item.role}
+              {item.subtitle && (
+                <span className="text-gray-600 dark:text-gray-300 font-medium">
+                  {' '}· {item.subtitle}
+                </span>
+              )}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center space-x-2 px-4 py-1.5 bg-white dark:bg-gray-800 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm">
+            <Calendar className="w-4 h-4 text-blue-500" />
+            <span>{item.duration}</span>
+          </span>
+          <span className={`px-3.5 py-1.5 bg-gradient-to-r ${item.color} text-white rounded-full text-xs font-semibold shadow-sm`}>
+            {item.badge}
+          </span>
+        </div>
+      </div>
+
+      <ul className="space-y-3 mb-6">
+        {item.highlights.map((point, pointIdx) => (
+          <li
+            key={pointIdx}
+            className="flex items-start space-x-3 text-gray-700 dark:text-gray-200 leading-relaxed"
+          >
+            <CheckCircle className="w-5 h-5 text-blue-500 dark:text-blue-400 mt-0.5 flex-shrink-0" />
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-wrap gap-2">
+        {item.tags.map((tag) => (
+          <span
+            key={tag}
+            className="px-3 py-1 bg-white/90 dark:bg-gray-800/90 text-gray-700 dark:text-gray-300 rounded-full text-xs md:text-sm font-medium shadow-sm"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+    </motion.div>
+  );
+
   return (
-    <section id="experience" className="py-20 bg-white dark:bg-gradient-to-br dark:from-gray-900 dark:via-gray-900 dark:to-purple-900/20 relative overflow-hidden">
+    <section id="experience" className="scroll-mt-16 py-16 lg:py-20 bg-gray-50 dark:bg-slate-900/95 border-t border-gray-200/60 dark:border-slate-800/80 relative overflow-hidden">
       {/* Animated Background Glow Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -84,124 +176,59 @@ const Experience: React.FC = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Professional Experience
+            Experience
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full mb-6" />
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Real-world experience that shaped my professional development and technical expertise
+            Industry experience building, testing, and deploying production web applications
           </p>
         </motion.div>
 
-        {/* Main Internship Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-700 rounded-3xl p-8 mb-12 shadow-lg hover:shadow-xl transition-all duration-300"
-        >
-          <div className="grid lg:grid-cols-3 gap-8 items-center">
-            {/* Company Info */}
-            <div className="lg:col-span-2 space-y-6">
-              <div className="flex items-start space-x-4">
-                <div className="p-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl">
-                  <Building2 className="w-8 h-8 text-white" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                    {internshipDetails.company}
-                  </h3>
-                  <p className="text-xl text-blue-600 dark:text-blue-400 font-semibold mb-4">
-                    {internshipDetails.role}
-                  </p>
-                  <div className="flex flex-wrap gap-4 text-gray-600 dark:text-gray-400">
-                    <div className="flex items-center space-x-2">
-                      <Calendar className="w-5 h-5" />
-                      <span>{internshipDetails.duration}</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <MapPin className="w-5 h-5" />
-                      <span>{internshipDetails.location}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <p className="text-gray-700 dark:text-gray-300 text-lg leading-relaxed">
-                {internshipDetails.description}
-              </p>
-            </div>
-
-            {/* Duration Highlight */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 text-center shadow-lg">
-              <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
-                15
-              </div>
-              <p className="text-gray-600 dark:text-gray-400 font-semibold">
-                Days of Intensive Experience
-              </p>
-            </div>
+        {/* Professional Experience */}
+        <div className="mb-12">
+          <div className="flex items-center space-x-3 mb-6">
+            <Briefcase className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+              Professional Experience
+            </h3>
           </div>
-        </motion.div>
-
-        {/* Key Achievements */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="mb-12"
-        >
-          <h3 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-8">
-            Key Achievements & Contributions
-          </h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {achievements.map((achievement, index) => (
-              <motion.div
-                key={achievement.title}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ scale: 1.02, y: -5 }}
-                className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300"
-              >
-                <div className="flex items-start space-x-4">
-                  <div className="text-3xl">{achievement.icon}</div>
-                  <div className="flex-1">
-                    <h4 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                      {achievement.title}
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                      {achievement.description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+          <div className="space-y-8">
+            {professionalExperience.map((item, idx) => renderCard(item, idx))}
           </div>
-        </motion.div>
+        </div>
+
+        {/* Internship Experience */}
+        <div className="mb-12">
+          <div className="flex items-center space-x-3 mb-6">
+            <Building2 className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+              Internship Experience
+            </h3>
+          </div>
+          <div className="space-y-8">
+            {internshipExperience.map((item, idx) => renderCard(item, idx))}
+          </div>
+        </div>
 
         {/* Skills Gained */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
           viewport={{ once: true }}
           className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white"
         >
           <h3 className="text-2xl font-bold text-center mb-8">
-            Professional Skills Gained
+            Key Experience Areas
           </h3>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {skills_gained.map((skill, index) => (
+            {skillsGained.map((skill, index) => (
               <motion.div
                 key={skill}
-                initial={{ opacity: 0, scale: 0 }}
+                initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.4, delay: index * 0.06 }}
                 viewport={{ once: true }}
                 whileHover={{ scale: 1.05 }}
                 className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center"
@@ -217,7 +244,7 @@ const Experience: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
           viewport={{ once: true }}
           className="mt-16 text-center"
         >
@@ -226,16 +253,20 @@ const Experience: React.FC = () => {
               Ready for New Opportunities
             </h3>
             <p className="text-gray-600 dark:text-gray-400 text-lg mb-6">
-              Looking to bring my experience and passion for web development to a dynamic team
+              Open to Full Stack Web Developer roles and collaborations where I can ship reliable software
             </p>
-            <motion.button
+            <motion.a
+              href="#contact"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full hover:shadow-lg transition-all duration-300"
+              onClick={(e) => {
+                e.preventDefault();
+                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="inline-flex items-center justify-center px-8 py-3 min-h-[44px] bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full hover:shadow-lg transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               Let's Connect
-            </motion.button>
+            </motion.a>
           </div>
         </motion.div>
       </div>

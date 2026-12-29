@@ -1,51 +1,77 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Database, Globe, GitBranch, Server } from 'lucide-react';
+import { Code2, Globe, Server, FlaskConical, Wrench, Users } from 'lucide-react';
 
 const Skills: React.FC = () => {
   const skillCategories = [
     {
+      title: 'Languages',
+      icon: Code2,
+      skills: [
+        'JavaScript',
+        'TypeScript',
+        'Python',
+        'HTML',
+        'CSS'
+      ],
+      color: 'from-blue-600 to-indigo-600'
+    },
+    {
       title: 'Frontend',
       icon: Globe,
       skills: [
-        'HTML',
-        'CSS',
-        'JavaScript',
         'React',
         'Tailwind CSS',
-        'Bootstrap'
+        'Bootstrap',
+        'Responsive Web Design'
       ],
-      color: 'from-green-500 to-green-600'
+      color: 'from-indigo-600 to-purple-600'
     },
     {
-      title: 'Backend',
+      title: 'Backend & Database',
       icon: Server,
       skills: [
-        'PHP',
-        'Node.js (Learning)'
+        'Node.js',
+        'REST APIs',
+        'MongoDB'
       ],
-      color: 'from-blue-500 to-blue-600'
+      color: 'from-violet-600 to-purple-600'
     },
     {
-      title: 'Database',
-      icon: Database,
+      title: 'Testing & QA',
+      icon: FlaskConical,
       skills: [
-        'MySQL',
-        'RDBMS'
+        'Playwright (in progress)',
+        'Python Test Scripts',
+        'JavaScript Test Scripts',
+        'Postman',
+        'Functional Testing'
       ],
-      color: 'from-purple-500 to-purple-600'
+      color: 'from-blue-600 to-purple-600'
     },
     {
-      title: 'Tools',
-      icon: GitBranch,
+      title: 'Tools & Workflow',
+      icon: Wrench,
       skills: [
+        'Coolify',
         'Git',
         'GitHub',
-        'VS Code',
-        'Postman',
-        'Android Studio'
+        'Visual Studio Code',
+        'JSON',
+        'Markdown',
+        'AI-assisted Development & Testing'
       ],
-      color: 'from-orange-500 to-orange-600'
+      color: 'from-indigo-600 to-blue-600'
+    },
+    {
+      title: 'Professional',
+      icon: Users,
+      skills: [
+        'Client Communication',
+        'Requirement Gathering',
+        'Team Coordination'
+      ],
+      color: 'from-blue-700 to-indigo-700'
     }
   ];
 
@@ -54,7 +80,7 @@ const Skills: React.FC = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2
+        staggerChildren: 0.15
       }
     }
   };
@@ -71,7 +97,7 @@ const Skills: React.FC = () => {
   };
 
   return (
-    <section id="skills" className="py-20 bg-white dark:bg-gradient-to-br dark:from-gray-900 dark:via-gray-900 dark:to-purple-900/20 relative overflow-hidden">
+    <section id="skills" className="scroll-mt-16 py-16 lg:py-20 bg-gray-50 dark:bg-slate-900 border-t border-gray-200/60 dark:border-slate-800/80 relative overflow-hidden">
       {/* Animated Background Glow Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -106,14 +132,14 @@ const Skills: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
             Technical Skills
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full mb-6" />
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Expertise across modern web development technologies and tools
+            Full-stack development, automated testing, deployment, and collaboration skills from real-world projects
           </p>
         </motion.div>
 
@@ -122,72 +148,70 @@ const Skills: React.FC = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           {skillCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.title}
               variants={itemVariants}
-              className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300"
+              className="bg-white dark:bg-slate-800/80 rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-lg border border-gray-200/80 dark:border-slate-700/80 transition-all duration-300"
             >
-              <div className="flex items-center space-x-4 mb-8">
-                <div className={`p-4 bg-gradient-to-r ${category.color} rounded-xl`}>
-                  <category.icon className="w-8 h-8 text-white" />
+              <div className="flex items-center space-x-4 mb-6">
+                <div className={`p-3.5 bg-gradient-to-r ${category.color} rounded-xl`}>
+                  <category.icon className="w-7 h-7 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                   {category.title}
                 </h3>
               </div>
 
-              <div className="space-y-4">
-                <div className="flex flex-wrap gap-3">
-                  {category.skills.map((skill, skillIndex) => (
-                    <motion.span
-                      key={skill}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ 
-                        duration: 0.4, 
-                        delay: categoryIndex * 0.2 + skillIndex * 0.05,
-                      }}
-                      whileHover={{ scale: 1.05 }}
-                      viewport={{ once: true }}
-                      className={`px-4 py-2 bg-gradient-to-r ${category.color} text-white font-medium rounded-full text-sm shadow-md hover:shadow-lg transition-all duration-300`}
-                    >
-                      {skill}
-                    </motion.span>
-                  ))}
-                </div>
+              <div className="flex flex-wrap gap-2">
+                {category.skills.map((skill, skillIndex) => (
+                  <motion.span
+                    key={skill}
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ 
+                      duration: 0.3, 
+                      delay: categoryIndex * 0.05 + skillIndex * 0.025,
+                    }}
+                    whileHover={{ y: -2 }}
+                    viewport={{ once: true }}
+                    className="px-3 py-1.5 bg-gray-100 dark:bg-slate-900 text-gray-800 dark:text-slate-200 border border-gray-200/80 dark:border-slate-700 hover:border-blue-500/60 dark:hover:border-blue-400/60 font-medium rounded-lg text-sm transition-colors duration-200"
+                  >
+                    {skill}
+                  </motion.span>
+                ))}
               </div>
             </motion.div>
           ))}
         </motion.div>
 
-        {/* Additional Skills Section */}
+        {/* Core Strengths Banner */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
           viewport={{ once: true }}
-          className="mt-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white"
+          className="mt-16 bg-gradient-to-r from-blue-700 to-purple-700 rounded-2xl p-8 text-white"
         >
-          <h3 className="text-2xl font-bold mb-6 text-center">Additional Skills</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-center">
+          <h3 className="text-2xl font-bold mb-6 text-center">Core Strengths</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-center">
             {[
-              'API Integration',
-              'Responsive Web Design',
-              'SEO Fundamentals',
-              'Problem Solving',
-              'Team Collaboration'
+              'REST API Integration',
+              'Automated Testing',
+              'Coolify Deployment',
+              'Client Communication',
+              'Team Coordination'
             ].map((skill, index) => (
               <motion.div
                 key={skill}
-                initial={{ opacity: 0, scale: 0 }}
+                initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ scale: 1.1 }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                whileHover={{ scale: 1.06 }}
                 viewport={{ once: true }}
-                className="bg-white/20 rounded-xl p-4 backdrop-blur-sm hover:bg-white/30 transition-all duration-300"
+                className="bg-white/15 border border-white/20 rounded-xl p-4 backdrop-blur-sm hover:bg-white/25 transition-all duration-300"
               >
                 <p className="font-semibold">{skill}</p>
               </motion.div>
